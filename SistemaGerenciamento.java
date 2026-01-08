@@ -6,6 +6,7 @@ public class SistemaGerenciamento {
 
     public static void main(String[] args) {
 
+        // MENSAGEM DE INFORMAÇÃO
         String titulo = "Sistema Empresarial";
         JOptionPane.showMessageDialog(
                 null,
@@ -53,7 +54,7 @@ public class SistemaGerenciamento {
             }
         }
 
-        // SISTEMA DE LOGIN 
+        // LOGIN DO USUÁRIO
         titulo = "Sistema Login";
         JOptionPane.showMessageDialog(
                 null,
@@ -90,6 +91,8 @@ public class SistemaGerenciamento {
             user.setEmail(cadEmail);
             user.setSenha(cadSenha);
 
+            // VERIFICAÇÃO DO EMAIL E DA SENHA CADASTRADOS
+            // COM LIMITE DE 3 TENTATIVAS 
             boolean verificado = true;
             for (int i = 0; tentativas < 3; i++) {
                 if (user.getNome().equals("")
@@ -123,6 +126,7 @@ public class SistemaGerenciamento {
                 }
             }
 
+            // SE O NÚMERO DE TENTATIVAS FOR IGUAL A 3 ENCERRARÁ A APLICAÇÃO 
             if (tentativas == 3) {
                 JOptionPane.showMessageDialog(
                         null,
@@ -133,7 +137,10 @@ public class SistemaGerenciamento {
                 break;
             }
 
+            // CHAMANDO UMA INTÂNCIA DE UM OBJ MENSAGEM
             Visualizar vw = new Visualizar();
+
+            // PERFIL VERIFICADO ENTRARÁ NO SISTEMA
             int escolhaFuncao = 0;
             if (verificado) {
                 while (escolhaFuncao <= 0) {
@@ -141,31 +148,88 @@ public class SistemaGerenciamento {
                     String menuEscolhaStr = JOptionPane.showInputDialog(
                             null,
                             vw.exibirOpcoes(),
-                            "Exit Error",
+                            "Sistema de Gestão",
                             3
                     );
 
                     escolhaFuncao = Integer.parseInt(menuEscolhaStr);
                     switch (escolhaFuncao) {
-                        case 1 ->
+                        case 1:
                             JOptionPane.showMessageDialog(
                                     null,
                                     "VENDAS E PEDIDOS",
                                     "Exit Error",
                                     3
                             );
-                        case 2 ->
-                            JOptionPane.showMessageDialog(
+                            escolhaFuncao = 0;
+                            continue;
+
+                        case 2:
+                            JOptionPane.showInputDialog(
                                     null,
                                     "Estoque",
                                     "Exit Error",
                                     3
                             );
-
-                        default ->
-                            throw new AssertionError();
+                            escolhaFuncao = 0;
+                            continue;
+                        case 3:
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Financeiro",
+                                    "Exit Error",
+                                    3
+                            );
+                            escolhaFuncao = 0;
+                            continue;
+                        
+                        case 4:
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Projetos e tarefas",
+                                    "Exit Error",
+                                    3
+                            );
+                            escolhaFuncao = 0;
+                            continue;
+                            
+                        case 5:
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Agendamentos",
+                                    "Exit Error",
+                                    3
+                            );
+                            escolhaFuncao = 0;
+                            continue;
+                        
+                        case 6: JOptionPane.showMessageDialog(
+                                    null,
+                                    "Saindo do Sistema",
+                                    "Exit Error",
+                                    3
+                            );
+                            break;
 
                     }
+
+                    // SE ADCIONAR NÚMEROS MAIORES QUE 5 OU MENORES QUE 1
+                    // ENTÃO ESCOLHA OUTRO NÚMERO.
+                    // COM ISSO NO FINAL ADCIONEI O NUMERO 0 PARA VOLTAR AO
+                    // LAÇO WHILE PARA FAZER O LOOP
+                    if (escolhaFuncao > 6 || escolhaFuncao < 1) {
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "Escolha outro número",
+                                "Exit Error",
+                                3
+                        );
+                        escolhaFuncao = 0;
+                        continue;
+                    } 
+                    
+                    
+
                 }
 
             }
